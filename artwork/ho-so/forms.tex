@@ -1,5 +1,5 @@
 % !TEX program = xelatex
-% Envelope front and back. The inserts come from the CV Markdown. Coordinates are in mm from the top left.
+% Envelope front and back. Define \Vietnamese for the vi locale. Coordinates are in mm from the top left.
 \documentclass{article}
 \usepackage[paperwidth=250mm,paperheight=345mm,margin=0mm]{geometry}
 \usepackage{fontspec,tikz,graphicx}
@@ -16,8 +16,9 @@
 \newcommand\finish{\end{scope}\end{tikzpicture}\newpage}
 \newcommand\txt[4]{\node[anchor=west,inner sep=0pt,font=\fontsize{#3}{#3}\selectfont] at (#1,#2) {#4};}
 \newcommand\ctr[4]{\node[inner sep=0pt,font=\fontsize{#3}{#3}\selectfont] at (#1,#2) {#4};}
-\newcommand\nation[3]{\ctr{#1}{#2}{#3}{\bfseries CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}
-  \ctr{#1}{#2+7}{#3}{\bfseries Độc lập -- Tự do -- Hạnh phúc}
+\newcommand\bilingual[2]{\ifdefined\Vietnamese#2\else#1\fi}
+\newcommand\nation[3]{\ctr{#1}{#2}{#3}{\bfseries\bilingual{SOCIALIST REPUBLIC OF VIETNAM}{CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}}
+  \ctr{#1}{#2+7}{#3}{\bfseries\bilingual{Independence -- Freedom -- Happiness}{Độc lập -- Tự do -- Hạnh phúc}}
   \draw[line width=.35mm] (#1-31,#2+12)--(#1+31,#2+12);}
 \newcommand\rulefill[3]{\draw[densely dotted,line width=.32mm,ink!75] (#1,#2)--(#3,#2);}
 \begin{document}
@@ -31,15 +32,23 @@
 \end{scope}
 \draw[ink!50,line width=.3mm] (27,36) rectangle (112,145);
 \nation{173}{38}{13}
-\ctr{173}{96}{79}{\bfseries\color{verm} HỒ SƠ}
+\bilingual{\ctr{173}{96}{60}{\bfseries\color{verm} RÉSUMÉ}}%
+          {\ctr{173}{96}{79}{\bfseries\color{verm} HỒ SƠ}}
 \rulefill{120}{145}{225}
-\foreach \y/\field/\value in {187/HỌ VÀ TÊN/Thanh (Alex) Nguyen,198/ĐƠN VỊ/RMIT University,209/ĐỊA CHỈ/{Hà Nội{,} Việt Nam},220/ORCID/0009-0006-7989-1599}{
+\foreach \y/\field/\value in {
+  187/\bilingual{FULL NAME}{HỌ VÀ TÊN}/Thanh (Alex) Nguyen,
+  198/\bilingual{UNIVERSITY}{ĐƠN VỊ}/RMIT University,
+  209/\bilingual{LOCATION}{ĐỊA CHỈ}/\bilingual{Hanoi{,} Vietnam}{Hà Nội{,} Việt Nam},
+  220/ORCID/0009-0006-7989-1599}{
   \txt{27}{\y}{16}{\bfseries\field}\txt{65}{\y}{16}{:}\rulefill{69}{\y+2}{224}
   \txt{75}{\y-1.6}{22}{\color{pen}\itshape\value}}
 \draw[line width=.48mm] (16,233)--(234,233);
 \draw[line width=.22mm] (16,235)--(234,235);
-\ctr{125}{250}{20}{\sffamily\bfseries HỒ SƠ GỒM CÓ:}
-\foreach \y/\a/\b in {268/1. Thông tin chung/4. Công bố khoa học,282/2. Quá trình đào tạo/5. Nhiệm vụ nghiên cứu,296/3. Quá trình công tác/6. Thông tin tham khảo}{
+\ctr{125}{250}{20}{\sffamily\bfseries\bilingual{CONTENTS}{HỒ SƠ GỒM CÓ:}}
+\foreach \y/\a/\b in {
+  268/1. \bilingual{Profile}{Thông tin chung}/4. \bilingual{Publications}{Công bố khoa học},
+  282/2. \bilingual{Education}{Quá trình đào tạo}/5. \bilingual{Research projects}{Nhiệm vụ nghiên cứu},
+  296/3. \bilingual{Work experience}{Quá trình công tác}/6. \bilingual{References}{Thông tin tham khảo}}{
   \txt{28}{\y}{15}{\sffamily\a}\txt{132}{\y}{15}{\sffamily\b}
   \foreach \x in {102,215}{
     \draw[line width=.26mm] (\x,\y-2) rectangle (\x+4,\y+2);
@@ -65,7 +74,7 @@
 \end{scope}\end{scope}
 \draw[white,line width=.6mm] (171,216) circle (44);
 \fill[leaf] (0,325) rectangle (250,345);
-\txt{9}{335}{11}{\sffamily\bfseries\color{white} VĂN PHÒNG PHẨM HÀ NỘI}
+\txt{9}{335}{11}{\sffamily\bfseries\color{white}\bilingual{HANOI STATIONERY}{VĂN PHÒNG PHẨM HÀ NỘI}}
 \txt{207}{335}{11}{\sffamily\color{white} 250 × 345 mm}
 \end{scope}\end{tikzpicture}
 \end{document}

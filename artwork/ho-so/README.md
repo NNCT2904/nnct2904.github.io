@@ -4,7 +4,9 @@ The [Three.js scene](../../src/components/HoSo/scene.ts) builds the pocket, flap
 
 ## Changing the print
 
-Edit [forms.tex](forms.tex) and run `./artwork/ho-so/render.sh` from the repository root. The script needs XeLaTeX with TikZ, Times New Roman, Arial, Poppler's `pdftoppm` and ImageMagick 7. It leaves the PDF proof in a temporary directory and writes the cover and back to the site. Commit any updated WebP files with the artwork.
+Edit [forms.tex](forms.tex) and run `./artwork/ho-so/render.sh` from the repository root. The script needs XeLaTeX with TikZ, Times New Roman, Arial, Poppler's `pdftoppm` and ImageMagick 7. It leaves both PDF proofs in a temporary directory and writes the English and Vietnamese covers and backs to the site. Commit any updated WebP files with the artwork.
+
+The Docusaurus locale controls the heading and the envelope print. Only the `vi` locale uses [the Vietnamese strings](../../i18n/vi/code.json) and the `-vi.webp` artwork. Choosing a PDF language does not change the page language.
 
 The inserts come from the [public Ministry CV](../../static/assets/CV.pdf). Keep unredacted exports outside the site. After replacing the public PDF, run `yarn cv`. The small `sheet-*.webp` images go on the 3D meshes. The [résumé reader](../../src/components/HoSo/index.tsx) loads the sharper `page-*.webp` files on demand. The PDF retains selectable text.
 

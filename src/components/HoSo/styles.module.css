@@ -118,6 +118,9 @@
   font-size: clamp(50px, min(6.95vw, 13vh), 112px);
   margin: 0.22em 0 0.12em -0.035em;
 }
+.instructions h1:where(:lang(en)) {
+  font-size: clamp(37px, min(5.65vw, 11vh), 90px);
+}
 .stamp {
   vertical-align: middle;
   text-transform: uppercase;
@@ -581,6 +584,9 @@
   opacity: 0.15;
 }
 @media (min-width: 801px) and (max-aspect-ratio: 8/5) {
+  .instructions h1:where(:lang(en)) {
+    font-size: min(4.55vw, 74px);
+  }
   .desk[data-reading="true"] .controls {
     right: 0.65%;
     flex-direction: column;
@@ -639,6 +645,9 @@
   .instructions h1 {
     font-size: clamp(34px, min(11.5vw, 6.5svh), 62px);
     margin: 0 0 4px;
+  }
+  .instructions h1:where(:lang(en)) {
+    font-size: clamp(27px, min(13.5vw - 14px, 6.5svh), 62px);
   }
   .instructions p {
     font-size: 20px;

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { animate } from "motion";
+import Translate from "@docusaurus/Translate";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import type { makeScene, Pose } from "./scene";
 import styles from "./styles.module.css";
 
@@ -137,8 +139,8 @@ function DownloadCV() {
         <a href={english} hrefLang="en" download="Thanh-Nguyen-CV-EN.pdf" onClick={close}>
           <b>EN</b> English
         </a>
-        <a href={vietnamese} hrefLang="vi" lang="vi" download="Thanh-Nguyen-CV-VI.pdf" onClick={close}>
-          <b>VI</b> Tiếng Việt
+        <a href={vietnamese} hrefLang="vi" download="Thanh-Nguyen-CV-VI.pdf" onClick={close}>
+          <b>VI</b> <Translate id="resume.vietnamese">Vietnamese</Translate>
         </a>
       </div>
     </details>
@@ -169,7 +171,11 @@ function pageIndex(position: number) {
   return ((position % pages.length) + pages.length) % pages.length;
 }
 
-export default function HoSo() {
+export default function HoSo({ heading, stamp }: { heading: string; stamp: string }) {
+  const { i18n } = useDocusaurusContext();
+  const suffix = i18n.currentLocale === "vi" ? "-vi" : "";
+  const cover = `cover${suffix}`;
+  const back = `back${suffix}`;
   const base = useBaseUrl("/img/ho-so/");
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ReturnType<typeof makeScene> | null>(null);
@@ -329,7 +335,7 @@ export default function HoSo() {
       if (!cancelled) setReady("flat");
     };
     element.addEventListener("webglcontextlost", fallback);
-    const prints = ["cover", "back", ...pages.map((_, i) => `sheet-${i + 1}`)];
+    const prints = [cover, back, ...pages.map((_, i) => `sheet-${i + 1}`)];
     const textures = prints.map(async (file) => {
       const img = new Image();
       img.src = base + file + ".webp";
@@ -357,7 +363,7 @@ export default function HoSo() {
       sound.current?.close();
       sound.current = null;
     };
-  }, [base]);
+  }, [base, cover, back]);
   function play() {
     if (muted || !window.AudioContext) return;
     try {
@@ -507,13 +513,13 @@ export default function HoSo() {
             <Icon name="reset" />
           </button>
         </div>
-        <section className={styles.instructions} aria-label="Academic résumé">
+        <section className={styles.instructions} aria-labelledby="resume-title">
           <header>
             <div className={styles.eyebrow}>
-              <Icon name="file" /> Academic résumé
+              <Icon name="file" /> <Translate id="resume.eyebrow">Curriculum vitae</Translate>
             </div>
-            <h1 lang="vi">
-              Hồ sơ <span className={styles.stamp}>Học thuật</span>
+            <h1 id="resume-title">
+              {heading} <span className={styles.stamp}>{stamp}</span>
             </h1>
             <p>Thanh (Alex) Nguyen</p>
             <small>PhD Researcher · RMIT University</small>
@@ -594,7 +600,7 @@ export default function HoSo() {
                 <img
                   draggable={false}
                   alt=""
-                  src={base + (done ? "sheet-1" : step ? "back" : "cover") + ".webp"}
+                  src={base + (done ? "sheet-1" : step ? back : cover) + ".webp"}
                 />
                 {(step === 1 || step === 2) && <i />}
               </span>
