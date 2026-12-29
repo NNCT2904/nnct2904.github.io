@@ -20,6 +20,7 @@ const config: Config = {
   deploymentBranch: "gh-page",
   trailingSlash: false,
   onBrokenLinks: "throw",
+  clientModules: ["./src/portfolioMotion.ts"],
 
   i18n: {
     defaultLocale: "en",
