@@ -3,8 +3,8 @@ import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
-  title: "Research Portfolio",
-  tagline: "Blockchain Fraud Detection & Quantum Computing Research",
+  title: "Thanh (Alex) Nguyen",
+  tagline: "Blockchain security, cryptography and quantum computing",
   favicon: "img/icon.png",
 
   // Set the production url of your site here
@@ -20,11 +20,7 @@ const config: Config = {
   deploymentBranch: "gh-page",
   trailingSlash: false,
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "warn",
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: "en",
     locales: ["en"],
@@ -41,7 +37,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           // editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          showLastUpdateTime: true,
+          showLastUpdateTime: false,
         },
         blog: false, // Disable blog
         // {
@@ -80,22 +76,12 @@ const config: Config = {
     // Replace with your project's social card
     image: "img/blockchain-researcher-social-card.jpg",
     metadata: [
-      {
-        name: "description",
-        content:
-          "Thanh Nguyen is a blockchain security researcher specializing in fraud detection systems and quantum computing applications. Explore publications, projects, and research in cryptography, blockchain, and quantum technologies.",
-      },
-      {
-        name: "keywords",
-        content:
-          "blockchain security, fraud detection, quantum computing, cryptography, research, machine learning, blockchain applications",
-      },
-      { name: "author", content: "Thanh Nguyen" },
+      { name: "author", content: "Thanh (Alex) Nguyen" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     navbar: {
-      title: "Thanh Nguyen",
+      title: "Thanh (Alex) Nguyen",
       // logo: {
       //   alt: 'Thanh Nguyen Logo',
       //   src: 'img/icon.png',
@@ -107,13 +93,8 @@ const config: Config = {
           position: "left",
           label: "Portfolio",
         },
-        // {
-        //   to: '/blog',
-        //   label: 'Blog',
-        //   position: 'left'
-        // },
         {
-          href: "https://github.com/NNCT2904",
+          href: "https://github.com/NNCT2904/nnct2904.github.io",
           label: "GitHub",
           position: "right",
         },

@@ -1,0 +1,15 @@
+pdf-engine: xelatex
+variables:
+  papersize: a4
+  geometry: margin=17mm
+  pagestyle: empty
+  mainfont: Georgia
+  fontsize: 11pt
+  colorlinks: true
+  urlcolor: teal
+  header-includes:
+    - '\usepackage{titlesec}'
+    - '\titleformat{\section}{\sffamily\bfseries\huge}{}{0pt}{}'
+    - '\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}[\titlerule]'
+    - '\titlespacing*{\subsection}{0pt}{12pt}{7pt}'
+    - '\AtBeginDocument{\raggedright\setlength{\parskip}{5pt}}'

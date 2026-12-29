@@ -1,9 +1,9 @@
-# Thanh Nguyen's Portfolio Website
+# Thanh (Alex) Nguyen's research portfolio
 
-A modern, professional portfolio website showcasing academic research, publications, projects, and professional accomplishments. Built with Docusaurus 3, this site serves as a comprehensive digital presence for academic and research work.
+The English portfolio at [nnct2904.github.io](https://nnct2904.github.io/) uses the classic Docusaurus theme. The pages in `docs/` use Markdown and a short front matter block.
 
 ## 📑 Table of Contents
-- [Thanh Nguyen's Portfolio Website](#thanh-nguyens-portfolio-website)
+- [Thanh (Alex) Nguyen's research portfolio](#thanh-alex-nguyens-research-portfolio)
   - [📑 Table of Contents](#-table-of-contents)
   - [🚀 Features](#-features)
   - [🛠️ Tech Stack](#️-tech-stack)
@@ -18,11 +18,9 @@ A modern, professional portfolio website showcasing academic research, publicati
 
 ## 🚀 Features
 
-- **Research Showcase**: Publications, projects, and presentations in blockchain fraud detection, quantum computing, and more
-- **Professional Profile**: Academic background, skills, and accomplishments
-- **Responsive Design**: Mobile-friendly and accessible across devices
-- **Easy Maintenance**: MDX-based content for simple updates
-- **Memory Bank System**: Built-in documentation system to maintain project context
+- Research projects link to papers, preprints and presentations.
+- The sidebar follows the `sidebar_position` field on each page.
+- A downloadable academic CV has editable Markdown sources in `cv/`.
 
 ## 🛠️ Tech Stack
 
@@ -34,8 +32,8 @@ A modern, professional portfolio website showcasing academic research, publicati
 
 ## 📋 Requirements
 
-- Node.js ≥ 18.0
-- Yarn package manager
+- Node.js 22 or newer
+- Yarn Classic 1.22
 - Git
 
 ## 🔧 Setup
@@ -48,7 +46,7 @@ A modern, professional portfolio website showcasing academic research, publicati
 
 2. **Install dependencies**
    ```bash
-   yarn
+   yarn install --frozen-lockfile
    ```
 
 3. **Start local development server**
@@ -102,12 +100,16 @@ GIT_USER=<Your GitHub username> yarn deploy
 
 ## 🔄 Content Updates
 
-To update the portfolio:
+1. Edit `docs/intro.mdx` for the homepage. Keep research descriptions in `projects.mdx`, citations in `publications.mdx` and talks in `presentations.mdx`.
+2. Give each work a unique heading ID in `publications.mdx` and link back to its project. Under that project in `projects.mdx`, add a bullet for each work, linking to its entry, e.g. `[Variational Quantum Algorithms in Finance](./publications.mdx#finance)`. Keep IDs stable when revising titles.
+3. Review downloads before putting them in `static/`. Every file there is copied to the public build, even without a link.
+4. Run `yarn typecheck` and `yarn build`, then `yarn serve` to preview the result locally.
 
-1. Edit or add MDX files in the `docs/` directory
-2. Add new assets to the `static/` directory
-3. Run `yarn build` to verify changes
-4. Deploy to GitHub Pages
+To update the CV, edit `cv/en.md` and `cv/works.md`. Regenerate the PDF with Pandoc, XeLaTeX and the Georgia font before building the site.
+
+```bash
+pandoc --defaults=cv/pdf.yaml cv/en.md cv/works.md -o static/assets/CV.pdf
+```
 
 ## 🤝 Contributing
 

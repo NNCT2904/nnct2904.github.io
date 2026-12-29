@@ -1,64 +1,92 @@
 ---
 sidebar_position: 4
-sidebar_label: "Research Projects"
-title: "Research Projects | Blockchain Fraud Detection & Quantum Computing"
-description: "Explore Thanh Nguyen's research projects in blockchain security, fraud detection, quantum neural networks, and physics-informed quantum machine learning."
-keywords:
-  - blockchain fraud detection
-  - quantum neural networks
-  - barren plateaus mitigation
-  - physics-informed quantum machine learning
-  - blockchain security research
-  - quantum algorithms in finance
-  - research projects
+description: Research projects in blockchain forensics, cryptography, quantum machine learning and scientific computing.
 ---
 
-# Projects
+# Research Projects
 
-## Current Projects
+## Current research {#current-projects}
 
-### (2025) Physic-informed Quantum Machine Learning {#Physic-informed-Quantum-Machine-Learning}
+### Fraud detection on blockchain networks {#blockchain}
 
-:::info[Description]
-Quantum machine learning (QML) has emerged as a promising approach to tackle complex problems that classical methods struggle to solve efficiently. In this paper, we explore the use of parameterized quantum circuits (PQCs) to learn and approximate solutions to PDEs. Especially ones that related to physics problems.
-:::
+**Doctoral research · RMIT University · 2025–present**
 
-**Outcomes:**
-- Thanh Nguyen et. al. (2025): "Physic informed Quantum Machine Learning: Solving simple Harmonic Oscillation PDE." In Preparation of Papers for IEEE TRANSACTIONS and JOURNALS (Advanced Draft).
+A transaction can tell us how much money moved between two accounts. It rarely tells us why. My doctoral research examines how machine learning can distinguish fraud from ordinary activity and how we can trace the proceeds of a scam across wallets and assets.
 
-### (2023) The Impact of Barren Plateaus Mitigation Strategy on the Quantum Neural Network Capacity to Learn {#The-Impact-of-Barren-Plateaus-Mitigation-Strategy-on-the-Quantum-Neural-Network-Capacity-to-Learn}
+[Doctoral programme and supervisors](./education.mdx#rmit-university)
 
+#### Address poisoning on Ethereum {#ethereum}
 
-`Thanh Nguyen, Supervised by Prof. Jacob Cybulski (Deakin SIT)`
+In an address poisoning scam, a transfer places a lookalike address in someone’s transaction history. When that person next pays a familiar recipient, they may copy the wrong address and send funds to the scammer.
 
-Methodology and Tools used: Quantum Computing, Quantum Machine Learning, IBM Quantum, Python QISKIT, Torch, SkLearn.
+We traced how scammers fund these transfers and where the proceeds go. Our preprint describes five families of transaction patterns that can help link addresses involved in the same operation.
 
-:::info[Description]
-Training of quantum neural networks (QNN) is commonly affected by the emergence of barren plateaus (large flat areas in the loss function landscape), which impede the convergence of QNN parameter optimisation. 
-Such training problems are known to be caused by large quantum circuits, poor initialisation of QNN parameters, or the selection of an inferior cost function.
-Fortunately, there are well established techniques of mitigating the formation of barren plateaus, such as restricting the circuit depth, layerwise development of QNN circuits and a careful planning of the parameter initialisation process. 
-While dealing with barren plateaus, their mitigation strategies are expected to have a positive impact on the QNN training, however, in some cases while training convergence improves the overall QNN performance degrades.
+#### Tracing scam proceeds on Ethereum {#tracing-scam-proceeds}
 
-This project thus investigates an impact of barren plateaus mitigation strategy on the QNN capacity to learn, as measured by the network's local effective dimension, which is a dynamic statistical measure of the system's ability to generalise beyond the data used in its training.
-:::
+When scammers swap tokens, changes in market prices can make it hard to follow the money in dollar terms. We developed Temporal Laundering Flow to track each asset in its own units and follow the share of funds linked to a scam through swaps and transfers between wallets.
 
+**Publications and preprints**
 
-**Outcomes:**
-- Nguyen Ngo Cong Thanh and Jacob L. Cybulski (2023): "Investigation of Barren Plateaus in Quantum Neural Network Development." Presented at [10th International Congress on Industrial and Applied Mathematics (ICIAM 2023)](https://iciam2023.org/accepted_ps#13568_Investigation_of_Barren_Plateaus_in_Quantum_Neural_Network_Development), Waseda University, Tokyo, Japan, 20-25 Aug, 2023.
-- Cybulski, J.L., Nguyen, T. Impact of barren plateaus countermeasures on the quantum neural network capacity to learn. *Quantum Inf Process* **22**, 442 (2023). [https://doi.org/10.1007/s11128-023-04187-8 <Icon icon="fa-solid fa-arrow-up-right-from-square" width="1em"/>](https://doi.org/10.1007/s11128-023-04187-8).
-- Thanh Nguyen and Jacob L. Cybulski (2023): "Training Variational Quantum Models with Barren Plateaus Mitigation Strategies." In Preparation for journal submission (Advanced Draft).
+- [Short Paper: Temporal Laundering Flow – Tracing Scam Proceeds Across Wallets on Ethereum](./publications.mdx#temporal-laundering-flow) · FC 2027 · **Accepted**
+- [The Anatomy of Address Poisoning on Ethereum: Funding Mechanisms, Scam Signatures, and Laundering via Tornado Cash](./publications.mdx#address-poisoning) · arXiv preprint, 2026
 
-### (2023) Applications of Quantum Algorithms in Finance {#Applications-of-Quantum-Algorithms-in-Finance}
-`Thanh Nguyen and H.L. Thi`
+**Presentations** · [FC 2027](./presentations.mdx#fc27)
 
-:::info[Description]
-The Quantum processors' performance is predicted to surpass the traditional systems during this decade in computational performance and capabilities. This disruptive technology can significantly impact many industrial sectors in the long term. Other than communication and mathematics, we expect the finance sector to be one of the first to receive the prosperity of this new cutting-edge technology.
-:::
+### Quantum-resistant cryptography {#cryptography}
 
-**Outcomes:**
-- Cong, T.N.N., Thi, H.L. (2024), "Variational Quantum Algorithms in Finance - A Review." Presented at [the 9th International Congress on Information and Communication Technology](https://sched.co/1aGRv), London, United Kingdom, 19-22 Feb, 2024.
+**Research collaboration · Academy of Cryptography Techniques (KMA)**
 
-- Thi, H.L., Nguyen, T. (2024). Variational Quantum Algorithms in Anomaly Detection, Fraud Indicator Identification, Credit Scoring, and Stock Price Prediction. In: Yang, XS., Sherratt, S., Dey, N., Joshi, A. (eds) Proceedings of Ninth International Congress on Information and Communication Technology. ICICT 2024 2024. Lecture Notes in Networks and Systems, vol 1003. Springer, Singapore. https://doi.org/10.1007/978-981-97-3302-6_39.
+I study the computational resources required to implement symmetric-key cryptography in systems that combine classical and quantum computing.
 
-- Cong, T.N.N., Thi, H.L. (2024). Variational Quantum Algorithms in Finance. In: Yang, XS., Sherratt, S., Dey, N., Joshi, A. (eds) Proceedings of Ninth International Congress on Information and Communication Technology. ICICT 2024 2024. Lecture Notes in Networks and Systems, vol 1002. Springer, Singapore. https://doi.org/10.1007/978-981-97-3299-9_2.
+**Publications** · No public entries yet.
 
+## Previous projects {#previous-projects}
+
+### Learning the parameters of a harmonic oscillator {#Physic-informed-Quantum-Machine-Learning}
+
+**With Hiep L. Thi and Luong Tran Thi**
+
+The successive peaks of an underdamped oscillator grow smaller over time. We investigated whether a quantum machine learning model could recover the physical parameters of the system from observations of its motion. We used the equation of motion to constrain the model during training.
+
+**Publications**
+
+- [Physics-informed quantum machine learning for parameter recovery in the underdamped harmonic oscillator](./publications.mdx#oscillator) · *International Journal of Modern Physics C*, 2026
+
+**Presentations** · [Asian Mathematical Conference, Chiang Mai, 2025](./presentations.mdx#amc)
+
+### Quantum algorithms for partial differential equations {#pdes}
+
+Partial differential equations describe phenomena such as heat flow and fluid motion. I reviewed two quantum approaches to solving these equations, one based on linear system solvers and the other on variational algorithms. I examined when their theoretical advantages might translate into practical gains over classical methods.
+
+**Publications**
+
+- [Quantum Algorithms for Partial Differential Equations: A Performance Review and Future Trajectories](./publications.mdx#pdes) · *Intelligent Sustainable Systems*, 2026
+
+### Quantum algorithms in finance {#Applications-of-Quantum-Algorithms-in-Finance}
+
+**With Hiep L. Thi**
+
+We reviewed how researchers use variational quantum algorithms in finance. A companion paper examines four applications in detail, covering anomaly detection, fraud indicators, credit scoring and stock price prediction.
+
+**Publications**
+
+- [Variational Quantum Algorithms in Finance](./publications.mdx#finance) · ICICT 2024
+- [Variational Quantum Algorithms in Anomaly Detection, Fraud Indicator Identification, Credit Scoring, and Stock Price Prediction](./publications.mdx#anomaly-detection) · ICICT 2024
+
+**Presentations** · [ICICT, London, 2024](./presentations.mdx#icict)
+
+### Barren plateaus in quantum neural networks {#The-Impact-of-Barren-Plateaus-Mitigation-Strategy-on-the-Quantum-Neural-Network-Capacity-to-Learn}
+
+**With Professor Jacob L. Cybulski · Deakin University**
+
+My [Honours project](./education.mdx#deakin-university) explored how a classical optimiser adjusts the parameters of a quantum circuit. I continued this work through a [summer research scholarship](./awards.mdx#deakin-scholarships), studying what happens when training stalls.
+
+In a *barren plateau*, the gradient of the training objective becomes so small that an optimiser has little information about how to adjust the model’s parameters.
+
+We compared four approaches to training quantum classifiers on the Iris and MNIST datasets. In our experiments, shallow circuits with a local cost function converged fastest but struggled to learn complex patterns. We studied this trade-off by measuring both classification accuracy and the effective dimension of each model.
+
+**Publications**
+
+- [Impact of barren plateaus countermeasures on the quantum neural network capacity to learn](./publications.mdx#barren-plateaus) · *Quantum Information Processing*, 2023
+
+**Presentations** · [Melbourne Quantum Summit, 2024](./presentations.mdx#melbourne) · [Warsaw seminar, 2023](./presentations.mdx#warsaw) · [ICIAM poster, Tokyo, 2023](./presentations.mdx#iciam)

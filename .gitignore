@@ -4,6 +4,10 @@
 # Production
 /build
 
+# Local originals excluded from the published site
+/.private/
+~$*.docx
+
 # Generated files
 .docusaurus
 .cache-loader
