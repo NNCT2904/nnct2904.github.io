@@ -32,12 +32,18 @@
     </linearGradient>
   </defs>
 
-  <!-- Exposed nib, slit and breather hole -->
-  <path fill="url(#gold)" stroke="#794718" d="M23 2h2q1 12 8 21l-2 19H17l-2-19q7-9 8-21Z"/>
-  <path stroke="#362315" stroke-width="1.2" d="M24 3v22"/>
-  <circle cx="24" cy="25" r="2.1" fill="#332210"/>
-  <path fill="none" stroke="#fff0b4" d="m17 24 2 4 5 4 5-4 2-4"/>
-  <circle cx="24" cy="2.4" r="1.8" fill="#e7dec5"/>
+  <!-- Both moving parts slide behind the fixed barrel and collars. -->
+  <g data-part="nib">
+    <path fill="url(#gold)" stroke="#794718" d="M23 2h2q1 12 8 21l-2 19H17l-2-19q7-9 8-21Z"/>
+    <path stroke="#362315" stroke-width="1.2" d="M24 3v22"/>
+    <circle cx="24" cy="25" r="2.1" fill="#332210"/>
+    <path fill="none" stroke="#fff0b4" d="m17 24 2 4 5 4 5-4 2-4"/>
+    <circle cx="24" cy="2.4" r="1.8" fill="#e7dec5"/>
+  </g>
+  <g data-part="plunger">
+    <path fill="url(#gold)" d="M13 440h22v62q0 7-11 7t-11-7Z"/>
+    <path stroke="#fff1a9" d="M15 503q6 3 13 2"/>
+  </g>
 
   <!-- Two tapered barrel halves, joined by a pair of gold bands -->
   <path fill="url(#lacquer)" d="M6 68h36q5 72 4 178t-5 203H7Q3 371 2 246T6 68"/>
@@ -59,10 +65,9 @@
   <path stroke="#fff8c7" stroke-width="1.4" fill="none" d="M19 53q5-3 12-1M21 67l2 100"/>
   <path fill="#fff1a7" d="m20 160 10-6v6l-10 5Z"/>
 
-  <!-- Retracted push button with the nib extended -->
-  <path fill="url(#gold)" d="M13 470h22v32q0 7-11 7t-11-7Z"/>
+  <!-- Fixed rear collar -->
   <path fill="#603911" d="M13 470h22v6H13z"/>
   <path fill="url(#gold)" d="M6 444h36l-2 21q-1 8-8 8H16q-7 0-8-8Z"/>
-  <path stroke="#fff1a9" d="M8 445h32M15 503q6 3 13 2"/>
+  <path stroke="#fff1a9" d="M8 445h32"/>
   <path stroke="#783d0b" d="M7 449h34"/>
 </svg>

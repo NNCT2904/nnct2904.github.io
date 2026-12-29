@@ -3,6 +3,7 @@ import { animate } from "motion";
 import Translate from "@docusaurus/Translate";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import FountainPen from "./fountain-pen.svg";
 import type { makeScene, Pose } from "./scene";
 import styles from "./styles.module.css";
 
@@ -100,6 +101,24 @@ function rustle(context: AudioContext, step: number) {
   src.start();
 }
 
+// Short, damped impacts from pressing and releasing the pen's latch.
+function penClick(context: AudioContext) {
+  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.12), context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) {
+    const t = i / context.sampleRate;
+    const release = t >= 0.065;
+    const impact = release ? t - 0.065 : t;
+    const noise = Math.random() * 2 - 1;
+    const resonance = Math.sin(impact * (release ? 12600 : 7900));
+    data[i] = (release ? 0.09 : 0.14) * Math.exp(-190 * impact) * (noise + resonance);
+  }
+  const source = context.createBufferSource();
+  source.buffer = buffer;
+  source.connect(context.destination);
+  source.start();
+}
+
 function DownloadCV() {
   const menu = useRef<HTMLDetailsElement>(null);
   const english = useBaseUrl("/assets/CV.pdf");
@@ -187,6 +206,7 @@ export default function HoSo({ heading, stamp }: { heading: string; stamp: strin
   const swipe = useRef<Swipe | null>(null);
   const [ready, setReady] = useState<"loading" | "3D" | "flat">("loading");
   const [muted, setMuted] = useState(true);
+  const [nibExtended, setNibExtended] = useState(true);
   const [progress, setProgress] = useState(0);
   const [moving, setMoving] = useState(false);
   const [selection, setSelection] = useState<{ position: number } | null>(null);
@@ -364,12 +384,12 @@ export default function HoSo({ heading, stamp }: { heading: string; stamp: strin
       sound.current = null;
     };
   }, [base, cover, back]);
-  function play() {
+  function play(effect = rustle) {
     if (muted || !window.AudioContext) return;
     try {
       sound.current ??= new AudioContext();
       if (sound.current.state === "suspended") void sound.current.resume();
-      rustle(sound.current, step);
+      effect(sound.current, step);
     } catch {
       /* Audio is optional. */
     }
@@ -379,6 +399,7 @@ export default function HoSo({ heading, stamp }: { heading: string; stamp: strin
     animation.current = 0;
     drag.current = null;
     pose.current = { ...blank };
+    setNibExtended(true);
     setProgress(0);
     setMoving(false);
     setSelection(null);
@@ -496,9 +517,13 @@ export default function HoSo({ heading, stamp }: { heading: string; stamp: strin
         <div aria-hidden="true" className={styles.decor}>
           <i className={styles.clip} />
           <i className={styles.clip} />
-          <i className={styles.clip} />
-          <i className={styles.fountainPen} />
         </div>
+        <img
+          className={styles.inkBottle}
+          src={base + "tsuki-yo.webp"}
+          alt="Pilot Iroshizuku Tsuki-yo ink bottle"
+          draggable={false}
+        />
         <div className={styles.controls}>
           <button
             title={muted ? "Enable sound" : "Mute sound"}
@@ -649,6 +674,19 @@ export default function HoSo({ heading, stamp }: { heading: string; stamp: strin
             </>
           )}
         </div>
+        <button
+          type="button"
+          className={styles.fountainPen}
+          aria-label="Pilot Vanishing Point nib"
+          aria-pressed={nibExtended}
+          title={nibExtended ? "Retract nib" : "Extend nib"}
+          onClick={() => {
+            setNibExtended((extended) => !extended);
+            play(penClick);
+          }}
+        >
+          <FountainPen className={styles.penArt} aria-hidden="true" focusable="false" />
+        </button>
         <span className={styles.sr} role="status">
           {reading
             ? `Page ${reader + 1} of ${pages.length}. ${pages[reader].title}.`
