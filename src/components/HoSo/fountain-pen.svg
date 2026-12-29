@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 510" width="48" height="510">
+  <title>Black and gold retractable fountain pen</title>
+  <defs>
+    <linearGradient id="lacquer">
+      <stop stop-color="#010508"/>
+      <stop offset=".07" stop-color="#182027"/>
+      <stop offset=".18" stop-color="#374149"/>
+      <stop offset=".23" stop-color="#657075"/>
+      <stop offset=".27" stop-color="#364048"/>
+      <stop offset=".39" stop-color="#172028"/>
+      <stop offset=".6" stop-color="#090c13"/>
+      <stop offset=".83" stop-color="#030509"/>
+      <stop offset=".95" stop-color="#202327"/>
+      <stop offset="1" stop-color="#080b0c"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#744215"/>
+      <stop offset=".08" stop-color="#e7ac4a"/>
+      <stop offset=".25" stop-color="#fff9c7"/>
+      <stop offset=".35" stop-color="#ffdf8d"/>
+      <stop offset=".56" stop-color="#d89737"/>
+      <stop offset=".71" stop-color="#925015"/>
+      <stop offset=".86" stop-color="#f5c760"/>
+      <stop offset="1" stop-color="#9b5d1a"/>
+    </linearGradient>
+    <linearGradient id="clip">
+      <stop stop-color="#985410"/>
+      <stop offset=".14" stop-color="#fff9cf"/>
+      <stop offset=".47" stop-color="#ffdf84"/>
+      <stop offset=".84" stop-color="#d6922e"/>
+      <stop offset="1" stop-color="#713911"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Exposed nib, slit and breather hole -->
+  <path fill="url(#gold)" stroke="#794718" d="M23 2h2q1 12 8 21l-2 19H17l-2-19q7-9 8-21Z"/>
+  <path stroke="#362315" stroke-width="1.2" d="M24 3v22"/>
+  <circle cx="24" cy="25" r="2.1" fill="#332210"/>
+  <path fill="none" stroke="#fff0b4" d="m17 24 2 4 5 4 5-4 2-4"/>
+  <circle cx="24" cy="2.4" r="1.8" fill="#e7dec5"/>
+
+  <!-- Two tapered barrel halves, joined by a pair of gold bands -->
+  <path fill="url(#lacquer)" d="M6 68h36q5 72 4 178t-5 203H7Q3 371 2 246T6 68"/>
+  <path fill="#fff" opacity=".28" d="M14 74q-4 69-3 155l2-3q-1-70 2-152Zm-3 189q0 84 4 177l-2-6q-4-82-2-171Z"/>
+  <rect x="2" y="234" width="44" height="24" rx="2" fill="#030509"/>
+  <g fill="url(#gold)">
+    <rect x="1" y="235" width="46" height="9" rx="1.8"/>
+    <rect x="1" y="247" width="46" height="9" rx="1.8"/>
+  </g>
+  <path stroke="#fff1a9" d="M4 236h39M4 248h39"/>
+  <path stroke="#804717" d="M4 243h39M4 255h39"/>
+
+  <!-- Gold nose and the long clip on the writing end -->
+  <path fill="url(#gold)" d="M6 71Q6 39 16 35q8-3 16 0 10 4 10 36Z"/>
+  <path fill="#492a0b" d="M15 36q9-5 18 0l-2 2q-7-2-14 0Z"/>
+  <path fill="#fff6ce" d="M9 61q2-20 8-22l-2 25Z"/>
+  <path fill="#010304" opacity=".73" d="M20 68h18l-3 103q0 11-6 11t-6-11Z"/>
+  <path fill="url(#clip)" stroke="#985d26" d="M17 51q7-5 16 0l-2 54-1 63q0 7-5 7t-5-7l-1-63Z"/>
+  <path stroke="#fff8c7" stroke-width="1.4" fill="none" d="M19 53q5-3 12-1M21 67l2 100"/>
+  <path fill="#fff1a7" d="m20 160 10-6v6l-10 5Z"/>
+
+  <!-- Retracted push button with the nib extended -->
+  <path fill="url(#gold)" d="M13 470h22v32q0 7-11 7t-11-7Z"/>
+  <path fill="#603911" d="M13 470h22v6H13z"/>
+  <path fill="url(#gold)" d="M6 444h36l-2 21q-1 8-8 8H16q-7 0-8-8Z"/>
+  <path stroke="#fff1a9" d="M8 445h32M15 503q6 3 13 2"/>
+  <path stroke="#783d0b" d="M7 449h34"/>
+</svg>

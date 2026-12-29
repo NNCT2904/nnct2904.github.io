@@ -497,9 +497,7 @@ export default function HoSo({ heading, stamp }: { heading: string; stamp: strin
           <i className={styles.clip} />
           <i className={styles.clip} />
           <i className={styles.clip} />
-          <div className={styles.pencil}>
-            <i />
-          </div>
+          <i className={styles.fountainPen} />
         </div>
         <div className={styles.controls}>
           <button
