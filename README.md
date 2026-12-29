@@ -32,7 +32,7 @@ The English portfolio at [nnct2904.github.io](https://nnct2904.github.io/) uses 
 
 ## 📋 Requirements
 
-- Node.js 22 or newer
+- Node.js 22.12.0 or newer
 - Yarn Classic 1.22
 - Git
 
@@ -56,6 +56,12 @@ The English portfolio at [nnct2904.github.io](https://nnct2904.github.io/) uses 
 
 4. **View the site**
    Open your browser and navigate to `http://localhost:3000`
+
+### Dependency updates
+
+Yarn's `resolutions` pin security fixes outside the ranges requested by Docusaurus 3.10.2 and its plugins. Yarn will warn about those ranges. Node 22.12 or newer lets the older CommonJS tools load the updated ES modules.
+
+Keep install scripts enabled. The `postinstall` step applies a one-line patch to re-export `isTag` from `domhandler` for `css-select` and `cheerio-select`. Review the pins when upgrading Docusaurus. Once the selectors no longer require that export, remove the patch, `patch-package`, and the install hook together.
 
 ## 📝 Development Commands
 
