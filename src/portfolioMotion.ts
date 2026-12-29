@@ -70,7 +70,8 @@ type Snapshot = { layer: HTMLElement; tocScrollTop: number };
 // Keep the current reading position until the next route is ready.
 function snapshotPage(): Snapshot | undefined {
   const main = document.querySelector(".main-wrapper main");
-  if (!main) return;
+  // A cloned WebGL canvas would flash blank on the way back to the portfolio.
+  if (!main || main.querySelector("canvas")) return;
   const bounds = main.getBoundingClientRect();
   const layer = document.createElement("div");
   layer.className = "page-outgoing";

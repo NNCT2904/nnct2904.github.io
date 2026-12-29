@@ -95,6 +95,11 @@ const config: Config = {
           label: "Portfolio",
         },
         {
+          to: "/resume",
+          label: "Résumé",
+          position: "left",
+        },
+        {
           href: "https://github.com/NNCT2904/nnct2904.github.io",
           label: "GitHub",
           position: "right",

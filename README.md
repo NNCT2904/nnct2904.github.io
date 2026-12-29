@@ -20,7 +20,7 @@ The English portfolio at [nnct2904.github.io](https://nnct2904.github.io/) uses 
 
 - Research projects link to papers, preprints and presentations.
 - The sidebar follows the `sidebar_position` field on each page.
-- A downloadable academic CV has editable Markdown sources in `cv/`.
+- The interactive [résumé](/src/pages/resume.tsx) displays all seven pages of the [public academic CV](static/assets/CV.pdf). The Three.js scene loads only on the résumé page.
 
 ## 🛠️ Tech Stack
 
@@ -111,11 +111,15 @@ GIT_USER=<Your GitHub username> yarn deploy
 3. Review downloads before putting them in `static/`. Every file there is copied to the public build, even without a link.
 4. Run `yarn typecheck` and `yarn build`, then `yarn serve` to preview the result locally.
 
-To update the CV, edit `cv/en.md` and `cv/works.md`. Regenerate the PDF with Pandoc, XeLaTeX and the Georgia font before building the site.
+Prepare the Ministry CV downloads outside the public folders. Remove private details from the content and metadata of each language version, then check the rendered pages and extracted text. Place the reviewed English copy at `static/assets/CV.pdf` and the Vietnamese copy at `static/assets/CV-vi.pdf`. The reader uses the English copy. The earlier Markdown résumé is separate from the site.
+
+Run the following command with Poppler and ImageMagick 7 to refresh the sheets and their high-resolution images.
 
 ```bash
-pandoc --defaults=cv/pdf.yaml cv/en.md cv/works.md -o static/assets/CV.pdf
+yarn cv
 ```
+
+Check the page labels in [the reader](src/components/HoSo/index.tsx) and commit the public PDF and its rendered pages together. The [envelope artwork](artwork/ho-so/README.md) is maintained separately. Ordinary site builds use the checked-in files.
 
 ## 🤝 Contributing
 

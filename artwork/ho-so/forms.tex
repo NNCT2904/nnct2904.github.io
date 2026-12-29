@@ -1,0 +1,71 @@
+% !TEX program = xelatex
+% Envelope front and back. The inserts come from the CV Markdown. Coordinates are in mm from the top left.
+\documentclass{article}
+\usepackage[paperwidth=250mm,paperheight=345mm,margin=0mm]{geometry}
+\usepackage{fontspec,tikz,graphicx}
+\usetikzlibrary{calc}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{242929}
+\definecolor{verm}{HTML}{C52524}
+\definecolor{leaf}{HTML}{26A14D}
+\definecolor{pen}{HTML}{235BA1}
+\newcommand\sheet{\null\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+  \begin{scope}[shift={(current page.north west)}]\color{ink}}
+\newcommand\finish{\end{scope}\end{tikzpicture}\newpage}
+\newcommand\txt[4]{\node[anchor=west,inner sep=0pt,font=\fontsize{#3}{#3}\selectfont] at (#1,#2) {#4};}
+\newcommand\ctr[4]{\node[inner sep=0pt,font=\fontsize{#3}{#3}\selectfont] at (#1,#2) {#4};}
+\newcommand\nation[3]{\ctr{#1}{#2}{#3}{\bfseries CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}
+  \ctr{#1}{#2+7}{#3}{\bfseries Độc lập -- Tự do -- Hạnh phúc}
+  \draw[line width=.35mm] (#1-31,#2+12)--(#1+31,#2+12);}
+\newcommand\rulefill[3]{\draw[densely dotted,line width=.32mm,ink!75] (#1,#2)--(#3,#2);}
+\begin{document}
+\sheet
+\fill[leaf] (0,0) rectangle (250,8);
+\draw[verm,line width=.64mm] (13,22) rectangle (237,333);
+\draw[verm,line width=.25mm] (15.5,24.5) rectangle (234.5,330.5);
+\begin{scope}
+  \clip (27,36) rectangle (112,145);
+  \node[anchor=north west,inner sep=0] at (2,36) {\includegraphics[height=111mm]{hoan-kiem.jpg}};
+\end{scope}
+\draw[ink!50,line width=.3mm] (27,36) rectangle (112,145);
+\nation{173}{38}{13}
+\ctr{173}{96}{79}{\bfseries\color{verm} HỒ SƠ}
+\rulefill{120}{145}{225}
+\foreach \y/\field/\value in {187/HỌ VÀ TÊN/Thanh (Alex) Nguyen,198/ĐƠN VỊ/RMIT University,209/ĐỊA CHỈ/{Hà Nội{,} Việt Nam},220/ORCID/0009-0006-7989-1599}{
+  \txt{27}{\y}{16}{\bfseries\field}\txt{65}{\y}{16}{:}\rulefill{69}{\y+2}{224}
+  \txt{75}{\y-1.6}{22}{\color{pen}\itshape\value}}
+\draw[line width=.48mm] (16,233)--(234,233);
+\draw[line width=.22mm] (16,235)--(234,235);
+\ctr{125}{250}{20}{\sffamily\bfseries HỒ SƠ GỒM CÓ:}
+\foreach \y/\a/\b in {268/1. Thông tin chung/4. Công bố khoa học,282/2. Quá trình đào tạo/5. Nhiệm vụ nghiên cứu,296/3. Quá trình công tác/6. Thông tin tham khảo}{
+  \txt{28}{\y}{15}{\sffamily\a}\txt{132}{\y}{15}{\sffamily\b}
+  \foreach \x in {102,215}{
+    \draw[line width=.26mm] (\x,\y-2) rectangle (\x+4,\y+2);
+    \draw[pen,line width=.64mm,line cap=round,line join=round] (\x,\y)--(\x+1.6,\y+1.5)--(\x+5.6,\y-3.5);}}
+\finish
+% Back print, with an original gridded globe.
+\sheet
+\shade[top color=cyan!10,bottom color=cyan!3] (0,0) rectangle (250,345);
+\foreach \x/\y/\d in {0/80/55,60/123/29,142/80/27,33/165/36,99/97/38,77/24/46}{
+  \fill[orange!18,opacity=.31] (\x,\y) circle (\d);}
+\foreach \i in {-13,...,13}{\draw[teal!42,line width=.23mm] (125+12*\i,260)--(125+30*\i,324);}
+\foreach \i in {0,...,9}{\draw[teal!42,line width=.23mm] (0,260+0.76*\i*\i)--(250,260+0.76*\i*\i);}
+\shade[inner color=leaf!70,outer color=leaf!10,opacity=.7] (171,263) ellipse (57 and 6);
+\begin{scope}[shift={(171,216)}]
+\clip (0,0) circle (44);
+\shade[ball color=leaf!85!yellow] (0,0) circle(44);
+\fill[green!20!yellow,opacity=.43] (-43,-27)--(-32,-35)--(-21,-31)--(-7,-35)--(15,-34)--(39,-29)--(41,-21)--(31,-16)--(28,-9)--(18,-3)--(19,1)--(13,8)--(10,1)--(7,0)--(2,-4)--(-4,3)--(-10,9)--(-16,-4)--(-31,-5)--(-37,-17)--cycle
+ (12,22)--(21,15)--(31,15)--(37,25)--(27,33)--(23,27)--(12,28)--cycle
+ (-43,-5)--(-28,-3)--(-16,5)--(-24,15)--(-28,34)--(-41,27)--cycle;
+\begin{scope}[rotate=17]
+\foreach \i in {8,16,23,29,34,39,42}{\draw[white,opacity=.65,line width=.22mm] (0,0) ellipse [x radius=\i mm,y radius=44mm];}
+\foreach \i in {-40,-33,-25,-17,-9,0,9,17,25,33,40}{\draw[white,opacity=.7,line width=.24mm] (-48,\i) .. controls (0,\i+10) .. (48,\i);}
+\end{scope}\end{scope}
+\draw[white,line width=.6mm] (171,216) circle (44);
+\fill[leaf] (0,325) rectangle (250,345);
+\txt{9}{335}{11}{\sffamily\bfseries\color{white} VĂN PHÒNG PHẨM HÀ NỘI}
+\txt{207}{335}{11}{\sffamily\color{white} 250 × 345 mm}
+\end{scope}\end{tikzpicture}
+\end{document}

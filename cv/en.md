@@ -14,24 +14,13 @@ My research concerns symmetric-key cryptography for hybrid quantum and classical
 
 ## Education
 
-**PhD in Computer Science** · RMIT University, May 2025–present\
+**PhD in Computer Science** · RMIT University, May 2025–present (expected 2028)\
 Supervised by Son Hoang Dau, Jeff Nijsse and Huong Ha.
 
 **Bachelor of Information Technology (Honours)** · Deakin University, 2022\
 First Class Honours. Variational quantum algorithms, supervised by Jacob L. Cybulski.
 
-**Bachelor of Information Technology** · Deakin University\
+**Bachelor of Information Technology** · Deakin University, 2021\
 Distinction. Major in Creative Technology.
 
-## Scholarships and recognition
-
-**2025** · RMIT International Tuition Fee Scholarship · RMIT Vietnam Stipend Scholarship\
-Deakin Summer Research Scholarship · Deakin STEM Scholarships (Bachelor and Honours) · Deakin College Vietnam Excellence Scholarship · IBM Quantum Challenge, Advanced (2021)
-
-## Selected presentations
-
-**2025** · [Quantum machine learning for harmonic oscillation](https://nnct2904.github.io/presentations#amc) · AMC, Chiang Mai, Thailand\
-**2024** · [Variational quantum algorithms in finance](https://nnct2904.github.io/presentations#icict) · ICICT, London, UK (online)\
-**2023** · [Barren plateaus in quantum neural networks](https://nnct2904.github.io/presentations#iciam) · ICIAM, Tokyo, Japan (poster)
-
-## Publications and preprint
+**Diploma of Information Technology** · Deakin University, 2019
