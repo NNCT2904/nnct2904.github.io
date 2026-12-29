@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkncng_portfolio)?globalThis.webpackChunkncng_portfolio:globalThis.webpackChunkncng_portfolio=[]).push([[401],{8319(o,n,a){var c=a(7230),l=a(1970),r=a(7107),i=a(7875),s=a(6188);r.Y.add(i.Cvc,s.X7I);const g={...c.A,Icon:l.g};a.d(n,["A",0,g])}}]);
